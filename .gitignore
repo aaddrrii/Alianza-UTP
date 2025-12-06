@@ -1,0 +1,156 @@
+# =======================================
+# DEPENDENCIAS Y MÓDULOS
+# =======================================
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+env/
+ENV/
+
+# =======================================
+# ARCHIVOS DE COMPILACIÓN Y BUILD
+# =======================================
+dist/
+build/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/tsconfig.app.tsbuildinfo
+frontend/tsconfig.node.tsbuildinfo
+
+# =======================================
+# ARCHIVOS DE GESTORES DE PAQUETES
+# =======================================
+frontend/pnpm-lock.yaml
+frontend/package-lock.json
+frontend/yarn.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =======================================
+# PYTHON - ARCHIVOS TEMPORALES Y CACHE
+# =======================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# =======================================
+# VARIABLES DE ENTORNO Y CONFIGURACIÓN SENSIBLE
+# =======================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+backend/.env
+config.json
+secrets.json
+
+# =======================================
+# ARCHIVOS DE IDE Y EDITORES
+# =======================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# =======================================
+# ARCHIVOS DE SISTEMA OPERATIVO
+# =======================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# =======================================
+# LOGS Y ARCHIVOS TEMPORALES
+# =======================================
+*.log
+logs/
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+
+# =======================================
+# ARCHIVOS DE PRUEBAS Y DESARROLLO
+# =======================================
+/test_user.json
+/test_data/
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# =======================================
+# DOCUMENTACIÓN GENERADA Y ARCHIVOS DE DESARROLLO
+# =======================================
+/backend_documentation.md
+/database_documentation.md
+/frontend_documentation.md
+/bugs_documentation.md
+/requrimientos_documentation.md
+/estructura_base_datos.md
+/postmanEndpoints_documentation.md
+/postmanEndpoints_*.json
+
+# =======================================
+# ARCHIVOS DE BASE DE DATOS
+# =======================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# =======================================
+# ARCHIVOS DE CERTIFICADOS Y CLAVES
+# =======================================
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# =======================================
+# ARCHIVOS DE DESARROLLO Y DEBUGGING
+# =======================================
+.nuxt/
+.next/
+.cache/
+.parcel-cache/
+.webpack/
