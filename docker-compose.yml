@@ -1,0 +1,78 @@
+services:
+  # Servicio del Backend (Flask + Gunicorn)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: alianza-utp-backend
+    ports:
+      - "4040:4000"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      # Base de datos Supabase
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      
+      # JWT
+      - JWT_ISSUER=${JWT_ISSUER}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      
+      # Frontend origin (IMPORTANTE para CORS)
+      - FRONTEND_ORIGIN=http://37.60.247.136:5150
+      
+      # Cookies
+      - SESSION_COOKIE_HTTPONLY=${SESSION_COOKIE_HTTPONLY}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE}
+      - SESSION_COOKIE_SAMESITE=${SESSION_COOKIE_SAMESITE}
+      
+      # SMTP para emails
+      - MAIL_SERVER=${MAIL_SERVER}
+      - MAIL_PORT=${MAIL_PORT}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - MAIL_USE_TLS=${MAIL_USE_TLS}
+      - MAIL_USE_SSL=${MAIL_USE_SSL}
+      - MAIL_DEFAULT_SENDER=${MAIL_DEFAULT_SENDER}
+      
+      # Imgur
+      - IMGUR_CLIENT_ID=${IMGUR_CLIENT_ID}
+      - IMGUR_IMAGE_SQUARE_SIZE=${IMGUR_IMAGE_SQUARE_SIZE}
+      - IMGUR_ENDPOINT=${IMGUR_ENDPOINT}
+    
+    networks:
+      - alianza-network
+    
+    restart: unless-stopped
+
+  # Servicio del Frontend (Node.js + Serve)
+  frontend:
+    build:
+      context: .
+      args:
+        - VITE_API_BASE_URL=http://37.60.247.136:4040
+      dockerfile: ./frontend/Dockerfile
+    container_name: alianza-utp-frontend
+    ports:
+      - "5150:5000"
+    environment:
+      # Variable para el cliente de Vue (VITE_API_BASE_URL se usa en http.ts)
+      - VITE_API_BASE_URL=http://37.60.247.136:4040
+    
+    networks:
+      - alianza-network
+    
+    # El frontend depende del backend
+    depends_on:
+      - backend
+    
+    restart: unless-stopped
+
+# Red compartida para que los servicios se comuniquen
+networks:
+  alianza-network:
+    driver: bridge

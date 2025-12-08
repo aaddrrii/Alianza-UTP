@@ -3,6 +3,8 @@ from utils.security import hash_password, validate_password, gen_random_fp_code,
 
 def login_user_db(username:str = None, email:str = None) -> tuple:
     """Autentica un usuario en la base de datos usando nombre de usuario o email."""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -16,15 +18,20 @@ def login_user_db(username:str = None, email:str = None) -> tuple:
         return result
     
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return (str(e), False)
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def revoke_user_sessions(user_id:int) -> tuple:
     """Revoca el refresh token del usuario a nivel de 
     Base de datos."""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -40,14 +47,19 @@ def revoke_user_sessions(user_id:int) -> tuple:
         return result
     
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return (str(e), False)
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def verify_auth_refresh(auth_jti:dict) -> bool:
     """Verificar la autenticidad del token"""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -62,18 +74,23 @@ def verify_auth_refresh(auth_jti:dict) -> bool:
         return result
     
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return (str(e), False)
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def create_user_db(enroll_data: dict) -> tuple[str, bool]:
     """Registro del usuario a nivel de Base de Datos."""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
-        print('me conecte jeje')
-        print(enroll_data)
+        # print('me conecte jeje')
+        # print(enroll_data)
 
         cursor = conn.cursor()
 
@@ -97,16 +114,21 @@ def create_user_db(enroll_data: dict) -> tuple[str, bool]:
         return (message, success)
 
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return (str(e), False)
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def create_user_refresh_token_db(user_data:dict) -> tuple[str, bool]:
     """Registrar un nuevo Refresh token asociado 
     al usuario a nivel de base de datos"""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -129,15 +151,20 @@ def create_user_refresh_token_db(user_data:dict) -> tuple[str, bool]:
         return (message, success)
     
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return (str(e), False)
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def verify_email_db(email: str) -> bool:
     """verifica si hay un usuario registrado con el correo en la base de datos"""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -150,16 +177,21 @@ def verify_email_db(email: str) -> bool:
 
     except Exception as e:
         print(f"Error en verify_email_db: {e}")
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return False
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 
 def email_code_insert_db(email: str, code: int, expires_in=10) -> bool:
     """insertar el codigo generado en base de datos"""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -171,16 +203,21 @@ def email_code_insert_db(email: str, code: int, expires_in=10) -> bool:
         return success
 
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return False
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 
 def verify_code_db(email: str, code: int) -> bool:
     """Verificar si el codigo es correcto"""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -192,17 +229,22 @@ def verify_code_db(email: str, code: int) -> bool:
         return success
 
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return False
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def reset_password(email, new_password)->tuple:
     """
     Metodo para reiniciar contraseña con correo.
     """
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -215,15 +257,20 @@ def reset_password(email, new_password)->tuple:
             return{'message': result[0], "success": result[1]}
 
     except Exception as e:
-        conn.rollback()
+        if conn:
+            conn.rollback()
         return {"message": f"Error: {str(e)}", "success": False}
 
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 def get_user_info_db(user_id: int) -> dict | None:
     """Obtiene la información del usuario por user_id."""
+    conn = None
+    cursor = None
     try:
         conn = get_connection()
         cursor = conn.cursor()

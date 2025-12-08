@@ -4,19 +4,37 @@ Este módulo provee la funcionalidad para conectarse a una base de datos Postgre
 Incluye la carga de variables de entorno desde un archivo .env para obtener las credenciales de la base de datos."""
 import psycopg2
 import os 
+import socket
 from dotenv import load_dotenv
 
 load_dotenv()
 
+def resolve_host_to_ipv4(host):
+    """Resuelve un hostname a una dirección IPv4."""
+    try:
+        # getaddrinfo con AF_INET fuerza IPv4
+        addr_info = socket.getaddrinfo(host, None, socket.AF_INET)
+        # El primer resultado es suficiente (familia, tipo, proto, canonname, sockaddr)
+        # sockaddr es (address, port) para AF_INET
+        return addr_info[0][4][0]
+    except Exception as e:
+        print(f"Error resolviendo IPv4 para {host}: {e}")
+        # Si falla, devolvemos el host original y dejamos que psycopg2 lo intente
+        return host
+
 #Se carga la conexion a la base de datos
 def get_connection():
     """Establece una conexión a la base de datos PostgreSQL utilizando las credenciales del entorno."""
+    
+    # Resolver host a IPv4 para evitar intentos de conexión IPv6 fallidos en Docker
+    raw_host = os.getenv('DB_HOST')
+    ipv4_host = resolve_host_to_ipv4(raw_host)
+
     conn = {
-            'host': os.getenv('DB_HOST'),
+            'host': ipv4_host,
             'dbname': os.getenv('DB_NAME'),
             'user': os.getenv('DB_USER'),
             'password': os.getenv('DB_PASSWORD'),
-            'host':os.getenv('DB_HOST'),
             'port':os.getenv('DB_PORT')}
     return psycopg2.connect(**conn)
 

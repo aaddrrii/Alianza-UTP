@@ -40,8 +40,10 @@ init_mail(app)
 # usar el origen del frontend local por defecto para desarrollo.
 frontend_origins = os.getenv('FRONTEND_ORIGIN')
 if not frontend_origins:
-    frontend_origins = 'http://localhost:5173'
+    frontend_origins = 'http://localhost:5150'
 allowed_origins = [origin.strip() for origin in frontend_origins.split(',') if origin.strip()]
+if 'http://localhost:5150' not in allowed_origins:
+    allowed_origins.append('http://localhost:5150')
 CORS(app, resources={r"/api/*": {'origins': allowed_origins}}, supports_credentials=True)
 
 #BluePrints
@@ -51,4 +53,4 @@ app.register_blueprint(activity_bp)
 app.register_blueprint(club_bp)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=3000)
+    app.run(debug=True, port=4000)
